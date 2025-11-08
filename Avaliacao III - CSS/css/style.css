@@ -1,0 +1,122 @@
+/* resetar a pagina */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* isso o professor falou na aula */
+}
+
+body {
+    font-family: Arial, sans-serif; /* fonte padrao */
+    background-color: #f4f4f4; 
+}
+
+
+/* arrumando o cabecalho */
+header {
+    background-color: #000; /* fundo preto */
+    width: 80%; /* 80% da tela como no video */
+    margin: 20px auto 0 auto; /* centralizar */
+    
+    padding: 20px;
+    
+    /* alinhar o menu */
+    display: flex;
+    justify-content: space-between; /* pro logo ficar na esquerda e o menu na direita */
+    align-items: center; 
+}
+
+/* estilo do Logo */
+header a {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: white; /* cor branca */
+    text-decoration: none; /* tirar o sublinhado */
+}
+
+/* links do menu */
+header nav ul {
+    display: flex; /* um do lado do outro */
+    list-style: none; /* tirar bolinhas */
+}
+
+header nav ul li a {
+    padding: 10px 15px;
+    color: white;
+    text-decoration: none;
+    display: block;
+}
+
+
+/* galeria de carros */
+h3 {
+    text-align: center;
+    margin: 20px;
+    font-size: 1.5em;
+}
+
+section {
+    width: 80%;
+    margin: 0 auto; /* centralizar a galeria */
+
+    /* flexbox pra galeria */
+    display: flex;
+    flex-wrap: wrap; /* pra quebrar a linha */
+}
+
+/* cada carro */
+article {
+    border: 1px solid #ddd;
+    background-color: #fff;
+    margin: 10px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* sombra leve */
+
+    /* aqui a magica do flex... */
+    flex-grow: 1; 
+    flex-basis: 300px; /* largura de 300px pra cada */
+}
+
+article img {
+    width: 100%; /* imagem 100% do card */
+    display: block;
+}
+
+article p {
+    /* legenda */
+    text-align: center;
+    padding: 15px;
+    font-size: 1em;
+    font-weight: bold;
+    color: #333;
+}
+
+
+/* MEDIA QUERY - MUDAR LAYOUT NO CELULAR */
+/* professor falou em 670px */
+@media (max-width: 670px) {
+    
+    /* layout vai pra 90% */
+    header, section {
+        width: 90%;
+    }
+
+    /* arrumar o header no celular */
+    header {
+        flex-direction: column; /* empilhar */
+        align-items: center; 
+    }
+
+    header nav {
+        margin-top: 15px; /* espaco */
+    }
+    
+    /* links do menu tbm empilhados */
+    header nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* legenda fica maior como no video */
+    article p {
+        font-size: 1.2em;
+    }
+}
